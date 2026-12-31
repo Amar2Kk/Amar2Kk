@@ -1,0 +1,12 @@
+{
+  "name": "amar2kk-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "culori": "^4.0.0",
+    "opentype.js": "^1.3.4"
+  }
+}

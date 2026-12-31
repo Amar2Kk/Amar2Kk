@@ -1,0 +1,68 @@
+{
+  "updated": "2026-12-30",
+  "months": {
+    "2025-09": {
+      "claude": 108700000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-01": {
+      "claude": 2400000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-02": {
+      "claude": 106900000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-03": {
+      "claude": 543300000,
+      "codex": 10800000,
+      "estimated": true
+    },
+    "2026-04": {
+      "claude": 241500000,
+      "codex": 3200000,
+      "estimated": true
+    },
+    "2026-05": {
+      "claude": 181100000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-06": {
+      "claude": 173100000,
+      "codex": 1700000,
+      "estimated": true
+    },
+    "2026-07": {
+      "claude": 144800000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-08": {
+      "claude": 418400000,
+      "codex": 3900000,
+      "estimated": true
+    },
+    "2026-09": {
+      "claude": 77600000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-10": {
+      "claude": 54600000,
+      "codex": 0,
+      "estimated": true
+    },
+    "2026-11": {
+      "claude": 1735000000,
+      "codex": 0
+    },
+    "2026-12": {
+      "claude": 1461400000,
+      "codex": 334700000
+    }
+  }
+}
