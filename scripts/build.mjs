@@ -25,9 +25,10 @@ const PHONE = 360
 const phone = (options) => ({ ...options, width: PHONE, shown: 640 })
 const X = GUTTER + 20
 
-const small = (label, hue, draw) => (t, size) => {
+// `beside` lists the sizes at which the tile sits right next to the photo.
+const small = (label, hue, beside, draw) => (t, size) => {
   const width = size === 'phone' ? PHONE : 282
-  const options = { width, height: 188, fill: t.tile(hue), label }
+  const options = { width, height: 188, fill: t.tile(hue), label, flush: beside.includes(size) ? 'left' : undefined }
   return tile(size === 'phone' ? phone(options) : options, t, (clip) => draw(t, width, clip))
 }
 
@@ -43,7 +44,7 @@ function profile(t, size) {
   const status = isPhone ? ['Open to remote roles and relocation'] : ['Open to remote roles', 'and relocation']
   const top = isPhone ? 326 : 342
   const dot = top + 72 + bio.length * 22 + (isPhone ? 0 : 4)
-  const options = { width: w, height: h, fill: '#0c1110', label: 'Ammar Abbas, Full-Stack Engineer' }
+  const options = { width: w, height: h, fill: '#0c1110', label: 'Ammar Abbas, Full-Stack Engineer', flush: isPhone ? undefined : 'right' }
   return tile(isPhone ? phone(options) : options, d, (clip) =>
     `<defs><linearGradient id="fade" x2="0" y2="1"><stop offset=".25" stop-color="#0c1110" stop-opacity="0"/><stop offset=".93" stop-color="#0c1110"/></linearGradient></defs>` +
     `<g clip-path="${clip}"><rect width="${w}" height="${h}" fill="#0c1110"/>${image('me.webp', (w - photo) / 2, GUTTER, photo, photo)}<rect y="98" width="${w}" height="${photo - 88}" fill="url(#fade)"/></g>` +
@@ -56,21 +57,21 @@ function profile(t, size) {
   )
 }
 
-const storefront = small('Storefront rebuild: first paint on mobile in 1.8 seconds, down from 4.0', 265, (t, w, clip) =>
+const storefront = small('Storefront rebuild: first paint on mobile in 1.8 seconds, down from 4.0', 265, [''], (t, w, clip) =>
   stat(X, 40, 'Storefront rebuild', '1.8s', ['first paint on mobile,', 'down from 4.0s'], t, 50) +
   `<g clip-path="${clip}">${image('bottles.webp', w - 122, 102, 132, 86, `transform="rotate(7 ${w - 56} 145)" filter="url(#shadow)"`)}</g>`,
 )
 
-const party = small('Party Animals Hub: more than 30 thousand monthly visitors', 250, (t, w, clip) =>
+const party = small('Party Animals Hub: more than 30 thousand monthly visitors', 250, ['mid'], (t, w, clip) =>
   stat(X, 40, 'Party Animals Hub', '30k+', 'monthly visitors', t, 50) + nemo(w - 75, 188 - GUTTER, 104, clip),
 )
 
-const automation = small('Store automation: each order synced to three tools by n8n', 290, (t, w, clip) =>
+const automation = small('Store automation: each order synced to three tools by n8n', 290, [''], (t, w, clip) =>
   stat(X, 40, 'Store automation', '1→3 tools', 'each order, synced by n8n', t, 40) +
   `<g clip-path="${clip}">${receipts(w - 136, 106, 4.2)}</g>`,
 )
 
-const migration = small('Salla migration: from Vue to Salla, led end to end', 233, (t, w) =>
+const migration = small('Salla migration: from Vue to Salla, led end to end', 233, [], (t, w) =>
   stat(X, 40, 'Salla migration', 'Vue→Salla', 'led end to end', t, 38) +
   ['vuedotjs', 'nuxt', 'trpc'].map((name, i) => image(`icons/${name}.svg`, X + i * 26, 142, 18, 18)).join('') +
   salla(w - 68, 122, 40),
@@ -80,7 +81,7 @@ function agency(t, size) {
   const label = 'Agency dashboard: one timesheet for payroll and project costs'
   const wide = !size
   const isPhone = size === 'phone'
-  const options = { width: wide ? 564 : 282, height: 188, fill: t.tile(278), label }
+  const options = { width: wide ? 564 : 282, height: 188, fill: t.tile(278), label, flush: wide ? 'left' : undefined }
   const w = isPhone ? PHONE : options.width
   return tile(isPhone ? phone(options) : options, t, (clip) =>
     stat(X, wide ? 46 : 40, 'Agency dashboard', 'Hours→Pay', wide ? 'one timesheet for payroll and project costs' : ['one timesheet for payroll', 'and project costs'], t, wide ? 52 : 38) +
@@ -179,13 +180,14 @@ function stackTile(t, size) {
 }
 
 // ---- README. Order matters: on desktop the photo floats left, and the rows
-// beside and below it add up to exactly 846px, GitHub's README width.
+// beside and below it add up to exactly 846px, GitHub's README width. GitHub adds
+// 20px after a floated image; that is the gap, so the tiles touching it are flush.
 
 const project = (slug) => `${SITE}/projects/${slug}`
 const tiles = [
   { name: 'profile', draw: profile, href: SITE, float: true, alt: 'Ammar Abbas, Full-Stack Engineer. I build fast e-commerce storefronts and the systems behind them, from database to deployment. Open to remote roles and relocation.' },
   { name: 'storefront', draw: storefront, href: project('sehatech-storefront-rebuild'), alt: 'Sehatech storefront rebuild: first paint on mobile in 1.8s, down from 4.0s' },
-  { name: 'party-animals-hub', draw: party, href: project('party-animals-hub'), alt: 'Party Animals Hub: 30k+ monthly visitors' },
+  { name: 'party-animals-hub', draw: party, href: project('party-animals-hub'), mid: true, alt: 'Party Animals Hub: 30k+ monthly visitors' },
   { name: 'automation', draw: automation, href: project('sehatech-automation'), alt: 'Store automation: each order synced to 3 tools by n8n' },
   { name: 'salla-migration', draw: migration, href: project('salla-migration'), alt: 'Salla migration: from Vue to Salla, led end to end' },
   { name: 'agency-dashboard', draw: agency, href: project('agency-management-tool'), mid: true, alt: 'Agency dashboard: one timesheet for payroll and project costs' },

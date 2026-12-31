@@ -12,8 +12,8 @@ const fonts = Object.fromEntries(
   }),
 )
 
-/** Space around each tile inside its own image, so neighbours sit 16px apart. */
-export const GUTTER = 8
+/** Space around each tile inside its own image, so neighbours sit 20px apart. */
+export const GUTTER = 10
 export const round = (n) => +n.toFixed(1)
 const oklch = (l, c, h) => formatHex({ mode: 'oklch', l, c, h })
 
@@ -91,12 +91,14 @@ export function image(path, x, y, width, height, extra = '') {
 /**
  * A rounded tile. `draw` gets the id of a clip path in the tile's shape.
  * `shown` is the size the image asks for; phones shrink it to fit.
+ * `flush` drops the gutter on one side, for the tiles that touch the floated photo.
  */
-export function tile({ width: w, height: h, fill, label, radius = 26, shown = w }, t, draw) {
+export function tile({ width: w, height: h, fill, label, radius = 26, flush, shown = w }, t, draw) {
+  const cut = flush ? GUTTER : 0
   const box = `x="${GUTTER}" y="${GUTTER}" width="${w - 2 * GUTTER}" height="${h - 2 * GUTTER}" rx="${radius}"`
   const edge = `x="${GUTTER + 0.5}" y="${GUTTER + 0.5}" width="${w - 2 * GUTTER - 1}" height="${h - 2 * GUTTER - 1}" rx="${radius - 0.5}"`
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${shown}" height="${round((h * shown) / w)}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-label="${label}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${shown - cut}" height="${round((h * shown) / w)}" viewBox="${flush === 'left' ? cut : 0} 0 ${w - cut} ${h}" fill="none" role="img" aria-label="${label}">` +
     `<defs><radialGradient id="glow" cx=".12" cy="0" r="1"><stop stop-color="${t.glow}" stop-opacity=".34"/><stop offset=".85" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>` +
     `<clipPath id="tile"><rect ${box}/></clipPath>` +
     `<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#10142b" flood-opacity="${t.dark ? 0.5 : 0.22}"/></filter></defs>` +
